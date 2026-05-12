@@ -2721,6 +2721,7 @@
   <a href="#auto-question">3. Key Question</a>
   <a href="#auto-recommendation">4. Recommendation</a>
   <a href="#auto-asks">5. Decision Asks</a>
+  <a href="#auto-issues">Issues &amp; Solutions Detail</a>
   <a href="#auto-appendix">Appendix</a>
 </nav>
 
@@ -3230,6 +3231,1004 @@
   </table>
 
   <p style="margin-top:14px;" class="small muted">Answer-by date proposed: <span class="semibold">end of FY27 Q1</span>, so Phase 1 can begin in Q2.</p>
+</section>
+
+<hr style="margin: 48px 0;" />
+
+<!-- =========================================================== -->
+<!-- ISSUES & SOLUTIONS DETAIL                                    -->
+<!-- =========================================================== -->
+<section id="auto-issues">
+  <h2 style="font-size:24px;">Issues &amp; Solutions Detail</h2>
+  <p>
+    Every CJB defect and parity gap named in the recommendation, expanded in detail. For each: <span class="semibold">what is the issue</span>, <span class="semibold">what job the customer is trying to do</span>, <span class="semibold">how the issue blocks them</span> (with verbatim VOC), <span class="semibold">what the solution looks like</span>, <span class="semibold">what success looks like for the customer</span>, and a <span class="semibold">From → To visual</span> showing today's broken state vs target state.
+  </p>
+  <p class="small muted">
+    16 issues organized by recommendation phase. Severity = the cost of <em>not</em> shipping it before the corresponding migration phase begins. Many of these issues block <em>both</em> the residual migration AND the $271M HVC no-automation conversion play — same eng spend, two ARR levers.
+  </p>
+
+  <!-- ====== PHASE 1 ====== -->
+  <div class="phase-divider">
+    <h3>Phase 1 prerequisites — defect tier (ship in Q1)</h3>
+    <p>Ship-blockers for the default-flip on Classic-only Free + Paid&lt;$299. Without them, the 28.6% reverter rate gets even worse.</p>
+  </div>
+
+  <!-- ISSUE 1 -->
+  <div class="issue-card crit">
+    <div class="ic-hd">
+      <span class="ic-num">01</span>
+      <h3>CJB editor / UI glitches in Journey Builder canvas</h3>
+      <span class="issue-pill crit">Critical</span>
+      <span class="pill">Phase 1</span>
+      <span class="pill">5 VOCs · $16,507 MRR · top theme</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        The single highest-priority CJB defect theme. Scroll bug in the automation canvas prevents scrolling to the top of the flow. Edit panel blocks the flow canvas. Loading spinner misleading on trigger panels. Customers can't navigate complex flows reliably — and complex flows are exactly what HVC users build.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want to navigate, edit, and review my multi-step automation flow without the canvas fighting me — same way I'd use a Figma board or a Miro canvas."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Power users abandon CJB mid-build. Reverters cite the canvas friction as a primary reason. The $16,507 MRR exposure on this theme alone is more than half of the total Slack-VOC MRR exposure for automations.</p>
+          <blockquote class="issue-quote">"Scroll bug in automation canvas prevents scrolling to the top of the flow."</blockquote>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Fix scroll bug in automation canvas (canvas should scroll like Figma/Miro)</li>
+            <li>Edit panel positioned to never block flow canvas (collapsible side panel, not modal)</li>
+            <li>Replace misleading loading spinner with proper skeleton states</li>
+            <li>Pinch-to-zoom + drag-to-pan canvas navigation</li>
+            <li>Keyboard shortcuts for canvas navigation (space-to-pan, +/- zoom)</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>HVC marketer navigates a 20-step journey with confidence. Edit panel doesn't obscure context. Canvas scrolling, panning, zooming all work the way modern design tools work.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>Canvas scroll broken</li>
+            <li>Edit panel blocks flow view</li>
+            <li>Spinner shows when nothing's loading</li>
+            <li>No pan/zoom shortcuts</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Canvas scrolls smoothly</li>
+            <li>Edit panel side-collapsible</li>
+            <li>Skeleton loaders, accurate state</li>
+            <li>Pan/zoom/keyboard shortcuts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 2 -->
+  <div class="issue-card crit">
+    <div class="ic-hd">
+      <span class="ic-num">02</span>
+      <h3>Reporting / stats accuracy on automations</h3>
+      <span class="issue-pill crit">Critical</span>
+      <span class="pill">Phase 1</span>
+      <span class="pill">5 VOCs · $6,218 MRR · auditability blocker</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        CJB automation stats don't reconcile with what customers see in their data warehouse, in Stripe/Shopify revenue, or even between CJB itself and standalone campaign reporting. Numbers reset to zero, all-time revenue spikes wrong, per-step counts don't match send activity. Auditability is broken.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want to trust the numbers I see in CJB so I can report ROI to my CFO, optimize my flows, and prove the automation is working."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Marketers can't defend their automation work in QBRs. They build parallel reporting in Looker / Sheets. Some HVCs use NEA Classic for the reporting confidence even when CJB has better building features.</p>
+          <blockquote class="issue-quote">"Not easy to report on automation specific email metrics... so confusing between classic automation and new automation. A maze."</blockquote>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Audit + fix the stats pipeline (per-step send count, open, click, revenue)</li>
+            <li>Single-source-of-truth reporting that matches campaign-level reporting</li>
+            <li>Real-time vs aggregated reconciliation indicator</li>
+            <li>Per-flow ROI dashboard tied to attribution model</li>
+            <li>Eng SLA for stats-accuracy bug class</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>Marketer reports CJB-driven revenue in QBR with confidence. Numbers reconcile to Stripe/Shopify. Per-step optimization decisions are based on trustworthy data.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>Stats reset to 0 unexpectedly</li>
+            <li>All-time revenue glitches</li>
+            <li>Per-step counts don't match sends</li>
+            <li>Marketers build shadow reporting</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Stable, audited stats pipeline</li>
+            <li>Reconciles to revenue source</li>
+            <li>Per-step KPIs trustworthy</li>
+            <li>Marketers report directly from CJB</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 3 -->
+  <div class="issue-card crit">
+    <div class="ic-hd">
+      <span class="ic-num">03</span>
+      <h3>Classic → CJB conversion tooling</h3>
+      <span class="issue-pill crit">Critical</span>
+      <span class="pill">Phase 1</span>
+      <span class="pill">2 VOCs · $1,715 MRR · explicit ask</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        Customers cannot easily convert an existing Classic Automation flow into a CJB journey. Migration must be done manually per flow, per email — including journeys with active subscribers in mid-flight. Gating issue for Phase 1 default-flip and for any Phase 2 concierge migration.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I have an existing Classic Automation that's been working for years. I want to upgrade it to CJB without having to rebuild it from scratch — and without breaking the experience for subscribers currently in the flow."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Long-tenured automation users decline to migrate because the rebuild cost is prohibitive. Subscribers mid-flight get orphaned if the customer rebuilds in CJB — so customers don't migrate at all.</p>
+          <blockquote class="issue-quote">"Hello! It would be nice if there was a way to easily switch the email builder from Classic to New, even in an automation flow. Specifically, if an email was created in a Classic/Legacy builder and you had the option to turn it into an email with the New Builder WITHOUT having to do it manually each time."</blockquote>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Bulk Classic → CJB conversion tool (preserve trigger, steps, email content, delays)</li>
+            <li>"Live" migration that preserves mid-flight subscribers (don't drop them)</li>
+            <li>Side-by-side compare: Classic flow + converted CJB version before commit</li>
+            <li>Rollback if conversion loses fidelity</li>
+            <li>Per-account audit report ("here's what will change")</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>HVC migrates 8 active automations in one afternoon. Subscribers mid-flight continue without interruption. Numbers reconcile post-migration.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>No bulk conversion tool</li>
+            <li>Manual rebuild per flow + per email</li>
+            <li>Mid-flight subscribers get orphaned</li>
+            <li>HVCs decline to migrate</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>1-click bulk conversion</li>
+            <li>Mid-flight subscribers preserved</li>
+            <li>Side-by-side compare + rollback</li>
+            <li>HVCs migrate in hours not weeks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 4 -->
+  <div class="issue-card crit">
+    <div class="ic-hd">
+      <span class="ic-num">04</span>
+      <h3>Slow / confusing Journey Builder UX</h3>
+      <span class="issue-pill crit">Critical</span>
+      <span class="pill">Phase 1</span>
+      <span class="pill">5 VOCs · $5,205 MRR</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        CJB feels slow and confusing for first-time users and even for experienced ones. Trigger selection list isn't searchable. Loading spinners misleading. Jargon-heavy trigger/condition labels. Multi-trigger type mismatch confusing. Email editing has unnecessary intermediate clicks.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want to set up a basic automation (welcome series, abandoned cart) in 10 minutes — not 60 — without needing to read documentation."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>This is the #1 reason non-automation HVCs (the $271M ARR opportunity) don't adopt CJB even when they want to. The cognitive load of figuring out CJB is higher than the perceived value of automating their first flow.</p>
+          <blockquote class="issue-quote">"Please speed up automations if possible and give us far more customization tools within the automation pathways so we are not forced to figure out workarounds with the customer service team."</blockquote>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Searchable trigger selection list</li>
+            <li>Plain-English labels (not internal jargon) for triggers and conditions</li>
+            <li>One-click email editing (remove intermediate clicks)</li>
+            <li>"Build a welcome series in 60 seconds" template-first onboarding</li>
+            <li>Performance audit + speed-up of canvas + panel rendering</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>First-time CJB user builds a welcome series in 5 minutes. Triggers are searchable and self-explanatory. Canvas feels responsive. CSM-led onboarding doesn't need 30-min walkthroughs.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>Trigger list not searchable</li>
+            <li>Jargon-heavy labels</li>
+            <li>Extra clicks to edit emails</li>
+            <li>First flow takes 60+ minutes</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Searchable trigger picker</li>
+            <li>Plain-English labels</li>
+            <li>Inline email editing</li>
+            <li>First flow in 5–10 minutes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PHASE 2 ====== -->
+  <div class="phase-divider" style="border-left-color: var(--warning);">
+    <h3>Phase 2 prerequisites — structural parity (ship months 3-9)</h3>
+    <p>Power-user blockers for the HVC concierge nudge. Without them, the 2,550 HVC paid Classic stayers ($21.2M ARR) cannot move.</p>
+  </div>
+
+  <!-- ISSUE 5 -->
+  <div class="issue-card high">
+    <div class="ic-hd">
+      <span class="ic-num">05</span>
+      <h3>Time-delay UX inconsistent / restricted</h3>
+      <span class="issue-pill high">High</span>
+      <span class="pill">Phase 2</span>
+      <span class="pill">2 VOCs · $7,000 MRR · power-user blocker</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        Wait/delay steps in CJB don't behave consistently — different patterns in different parts of the flow, with arbitrary restrictions. "Wait for trigger" rule pass-through behavior is confusing. Calculated send day visibility (Day 0 / Day 1) is hidden. Date-relative / recurring / event-based triggers are limited.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want to design precise time-based logic in my automation — wait 3 days, send on a specific weekday, throttle to send-time-optimization windows — and have it behave the way I expect."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Sophisticated marketers can't replicate their Classic Automation timing logic in CJB. They stay on Classic for the precision even though they prefer CJB for everything else.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Consistent time-delay UX across all wait-step types</li>
+            <li>Numeric input for delays (not just slider)</li>
+            <li>Date-relative + recurring + event-based trigger types</li>
+            <li>Visible "calculated send day" (Day 0 / Day 1) in flow preview</li>
+            <li>Wait-for-trigger pass-through clarity ("if X happens within N days...")</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>HVC marketer designs a complex post-purchase journey with precise time logic in 30 minutes. Calculated send day is visible. Recurring triggers (e.g., birthday) work natively.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>Inconsistent delay UX</li>
+            <li>Slider-only, no numeric input</li>
+            <li>Recurring/date-relative limited</li>
+            <li>Hidden calculated send day</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Consistent delay UX</li>
+            <li>Numeric + slider input</li>
+            <li>Date/recurring/event triggers</li>
+            <li>Visible send-day calculation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 6 -->
+  <div class="issue-card high">
+    <div class="ic-hd">
+      <span class="ic-num">06</span>
+      <h3>Event-property access in flow branches and emails</h3>
+      <span class="issue-pill high">High</span>
+      <span class="pill">Phase 2</span>
+      <span class="pill">2 VOCs · $10,000 MRR · segmentation blocker</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        Cannot access event properties (cart total, product names, custom event data) inside flow branch conditions or email merge tags. This is the #1 segmentation blocker for ecommerce HVCs — the highest single MRR exposure on the automation VOC list.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"When a customer triggers an event (added to cart, viewed product, completed purchase), I want to use the event's properties (cart total, product, category) to branch the flow and personalize the email content."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Ecommerce automation that depends on cart value, product type, or order recency cannot be built in CJB. Marketers run abandoned cart sequences in Klaviyo because Klaviyo supports event properties natively.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Event-property merge tags in email content (e.g., <code>{{ event.cart.total }}</code>)</li>
+            <li>Event-property conditions in flow branches (e.g., "if cart total &gt; $100")</li>
+            <li>Event-property visibility in flow preview</li>
+            <li>Event-property segmentation in audience filters</li>
+            <li>Custom event property registry per account</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>Ecommerce HVC builds an abandoned-cart flow that branches on cart value, personalizes the email with cart products, and routes high-value carts to a CSM-alert path — all in CJB, all without code.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>No event-property merge tags</li>
+            <li>Branches can't read event data</li>
+            <li>Ecomm HVCs migrate to Klaviyo</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Event-property merge tags + conditions</li>
+            <li>Cart-value branching native</li>
+            <li>Mailchimp competitive on ecomm</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 7 -->
+  <div class="issue-card high">
+    <div class="ic-hd">
+      <span class="ic-num">07</span>
+      <h3>Premature 'Turn On' / activation before content ready</h3>
+      <span class="issue-pill high">High</span>
+      <span class="pill">Phase 2</span>
+      <span class="pill">2 VOCs · $6,000 MRR · confidence blocker</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        CJB allows journeys to be activated even when content is not ready (empty email steps, missing trigger criteria, broken merge tags). Customers turn on a journey to test, real subscribers enter, and bad emails (or no emails) get sent. Trust-killer.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want to safely test my journey end-to-end before real subscribers enter — without risking bad emails going out to my list."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Customers experience send disasters from premature activation. They develop fear-driven workflows (build entire flow in test mode, never deploy). Some abandon CJB after a single bad-send incident.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Pre-activation checklist (every step must pass: content present, merge tags valid, trigger configured, audience selected)</li>
+            <li>Test mode that simulates entry without affecting real subscribers</li>
+            <li>"Activate for X% of subscribers" canary deploy option</li>
+            <li>Clear activation states (Draft / Test / Live / Paused)</li>
+            <li>Block activation if any step is incomplete</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>Marketer builds a journey in Draft, runs it through Test mode (simulated subscribers), reviews emails, then promotes to Live with full confidence. Pre-activation checklist catches the "empty email step" before real users hit it.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>Activation allowed with empty steps</li>
+            <li>Real subscribers receive bad emails</li>
+            <li>Fear-driven workflows develop</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Pre-activation checklist gates activation</li>
+            <li>Test mode + canary deploy</li>
+            <li>Clear Draft / Test / Live states</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 8 -->
+  <div class="issue-card high">
+    <div class="ic-hd">
+      <span class="ic-num">08</span>
+      <h3>Per-step KPIs / performance not viewable in journeys</h3>
+      <span class="issue-pill high">High</span>
+      <span class="pill">Phase 2</span>
+      <span class="pill">1 VOC · $5,098 MRR</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        CJB doesn't surface per-step performance KPIs (open rate, click rate, drop-off, conversion) inline on the canvas. Marketers can't see at a glance which step in a 10-step journey is the conversion bottleneck. Aggregate reporting across journeys is also missing/painful.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want to look at my journey and immediately see which step is performing well, which is dropping subscribers, and where I should optimize."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Optimization is blind. Marketers either don't optimize or build their own analytics in Looker. CSM teams can't deliver "automation health" insights from CJB alone.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Per-step KPI overlay on canvas (open / click / unsub / drop-off)</li>
+            <li>Conversion funnel visualization across the journey</li>
+            <li>"Drop-off heatmap" — which step loses the most subscribers</li>
+            <li>Aggregate reporting across journeys (compare flow A vs B)</li>
+            <li>Per-flow send timing visibility (when subscribers exit)</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>Marketer opens CJB, sees per-step open/click/conversion, identifies the weakest step in 30 seconds, A/B-tests an alternative. Aggregate flow comparison drives roadmap prioritization.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>No per-step KPIs on canvas</li>
+            <li>Aggregate journey reporting missing</li>
+            <li>Optimization is blind</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>KPI overlay on every step</li>
+            <li>Drop-off heatmap visible</li>
+            <li>Aggregate reporting across journeys</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 9 -->
+  <div class="issue-card high">
+    <div class="ic-hd">
+      <span class="ic-num">09</span>
+      <h3>No frequency cap / suppression across flows</h3>
+      <span class="issue-pill high">High</span>
+      <span class="pill">Phase 2</span>
+      <span class="pill">2 VOCs · $2,576 MRR</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        Subscribers can be enrolled in multiple journeys simultaneously and receive overlapping emails. There's no global frequency cap or cross-flow suppression rule. Marketers worried about over-mailing limit themselves to one journey at a time.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want to run multiple journeys simultaneously (welcome + nurture + promo + winback) without subscribers receiving 8 emails a week from us."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>HVCs limit themselves to one or two journeys to avoid over-mailing. The product is artificially constrained. Subscribers get fatigued and unsubscribe.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Account-level frequency cap (e.g., max 3 emails per subscriber per week)</li>
+            <li>Per-flow suppression rules ("don't enroll if subscriber is in flow X")</li>
+            <li>Cross-channel frequency cap (email + SMS combined)</li>
+            <li>Smart-suppression by category (transactional vs marketing)</li>
+            <li>Frequency dashboard showing current send pressure per subscriber</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>HVC runs 6 simultaneous journeys with a 3-email/week cap. Subscribers receive a balanced experience. Unsubscribe rate drops while program revenue grows.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>No frequency cap</li>
+            <li>Subscribers in multiple flows over-mailed</li>
+            <li>HVCs limit themselves to 1-2 flows</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Account-level cap + per-flow suppression</li>
+            <li>Cross-channel frequency control</li>
+            <li>HVCs run 6+ journeys safely</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PHASE 3 ====== -->
+  <div class="phase-divider" style="border-left-color: var(--info);">
+    <h3>Phase 3 prerequisites — platform tier (ship months 9-18, unlock GTM growth motion)</h3>
+    <p>These unlock the no-automation HVC conversion play ($271M ARR opportunity). The same defects that block existing CJB users will block new adopters.</p>
+  </div>
+
+  <!-- ISSUE 10 -->
+  <div class="issue-card med">
+    <div class="ic-hd">
+      <span class="ic-num">10</span>
+      <h3>Conversational AI / generative copy in journeys</h3>
+      <span class="issue-pill med">Platform</span>
+      <span class="pill">Phase 3</span>
+      <span class="pill">5 VOCs · $6,485 MRR · competitive parity</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        CJB has limited AI capabilities for journey email content. Klaviyo, Brevo, and ActiveCampaign all shipped generative AI in 2025 — better subject line generation, email body generation, brand-aware copy. Mailchimp's AI story for journeys lags. Multi-trigger type mismatch and B2B / sophisticated use-case inadequacy compound this.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want AI to help me write better journey emails — generate variations, optimize subject lines, adapt to recipient context — without me being a copywriter."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>SMB marketers without copywriters use Klaviyo's AI to scale journey content. Mailchimp loses on AI in head-to-head deals. The 41K HVC non-automation users especially won't adopt CJB without AI assistance — they don't have time to write 8 journey emails by hand.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Generative AI for journey email body content (brand-aware)</li>
+            <li>Subject line + preview text variant generation</li>
+            <li>"Convert this Classic flow to CJB and optimize the copy" AI assist</li>
+            <li>Conversational journey builder ("build a 5-email welcome series for a yoga studio")</li>
+            <li>Per-segment personalized content variants</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>SMB customer describes their goal in natural language; AI generates a complete journey draft with on-brand copy. Marketer reviews, edits, ships. Mailchimp matches or exceeds Klaviyo on AI in 2026 reviews.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>Limited AI for journey content</li>
+            <li>Klaviyo/Brevo lead on AI</li>
+            <li>SMBs without copywriters can't scale</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Generative AI for journey copy</li>
+            <li>Conversational builder</li>
+            <li>Mailchimp leads on AI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 11 -->
+  <div class="issue-card med">
+    <div class="ic-hd">
+      <span class="ic-num">11</span>
+      <h3>CJB still uses legacy editor (NEA inside CJB email steps)</h3>
+      <span class="issue-pill med">Platform</span>
+      <span class="pill">Phase 3 · cross-product</span>
+      <span class="pill">2 VOCs · $1,265 MRR</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        When you edit an email step inside a CJB journey, the editor that opens is still NEA (the legacy email editor) for many account configurations. This means CJB customers can't get the benefits of NUNI within their journeys, and journey emails are subject to all 16 NEA→NUNI editor issues. Cross-product dependency.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want my journey emails to use the same modern editor I use for one-shot campaigns — same brand kit, same controls, same experience."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Customers see two editors in the same product, get confused, lose brand consistency. Brand kit changes don't apply to journey emails because they're rendered via NEA. Completing the editor migration is a prerequisite for CJB to feel coherent.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Replace NEA with NUNI inside CJB email steps</li>
+            <li>Same brand kit, font palette, color palette as standalone NUNI</li>
+            <li>Migration tooling that converts in-flight journey emails to NUNI</li>
+            <li>Coordinate with Editor Migration Phase 2 timing</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>One editor (NUNI) across the entire product. Brand kit applies everywhere. Journey emails get all the NUNI improvements automatically.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>NEA opens inside CJB journey emails</li>
+            <li>Two editors confuse customers</li>
+            <li>Brand kit doesn't apply to journeys</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>NUNI everywhere, including CJB steps</li>
+            <li>Single coherent editor experience</li>
+            <li>Brand kit universal</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 12 -->
+  <div class="issue-card med">
+    <div class="ic-hd">
+      <span class="ic-num">12</span>
+      <h3>Cannot rename automations or steps from canvas</h3>
+      <span class="issue-pill med">Platform</span>
+      <span class="pill">Phase 3</span>
+      <span class="pill">2 VOCs · $2,000 MRR · UX papercut</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        Steps in CJB can't be renamed inline from the canvas. Renaming a journey requires going to a settings page. For multi-step journeys, identifying which step is which (without good names) becomes a memory game.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want to give every step in my journey a clear name (e.g., 'Welcome email', 'Day-3 nurture', 'Cart-recovery 1') so my team can collaborate on it."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Team collaboration breaks down. CSMs can't review flows efficiently. Steps look identical on the canvas — "Send Email" × 8 with no distinguishing labels.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Inline rename of any step (double-click on canvas)</li>
+            <li>Inline rename of journey title from canvas header</li>
+            <li>Step naming auto-suggestion (based on email subject line)</li>
+            <li>Search journeys by step name</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>Marketer names every step inline as they build. Team reviews journeys with clear context. CSMs onboard new clients faster because journey structure is self-documenting.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>Steps can't be renamed from canvas</li>
+            <li>"Send Email × 8" identical labels</li>
+            <li>Team collaboration breaks down</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Inline double-click rename</li>
+            <li>Auto-suggested names</li>
+            <li>Self-documenting journeys</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 13 -->
+  <div class="issue-card med">
+    <div class="ic-hd">
+      <span class="ic-num">13</span>
+      <h3>Default view / sort order broken in campaigns + automations</h3>
+      <span class="issue-pill med">Platform</span>
+      <span class="pill">Phase 3</span>
+      <span class="pill">2 VOCs · $2,925 MRR</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        The default view and sort order of automations + campaigns lists keeps changing or doesn't respect what users set. Marketers' workflows depend on knowing where things are.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want my automations list to remember how I sort and filter it — by last-modified, by name, by status — so I can find what I need quickly."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Daily friction. Marketers re-sort the same way every login. Power users open multiple tabs to keep state. CSMs can't establish reliable workflows.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Persist sort + filter state per user (account-level)</li>
+            <li>"Saved views" for common filter combinations</li>
+            <li>Default view configurable per account</li>
+            <li>Stable sort across page refreshes</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>Marketer logs in, automations list opens in their last-used sort + filter. Saved views for "Active flows", "Drafts", "Last edited this week" are one click.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>Sort resets on every login</li>
+            <li>No saved views</li>
+            <li>Daily friction</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Per-user persistent sort + filter</li>
+            <li>Saved views</li>
+            <li>Configurable default view</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 14 -->
+  <div class="issue-card med">
+    <div class="ic-hd">
+      <span class="ic-num">14</span>
+      <h3>Sharing / export / permissions on flow reports</h3>
+      <span class="issue-pill med">Platform</span>
+      <span class="pill">Phase 3</span>
+      <span class="pill">2 VOCs · $2,808 MRR</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        Cannot share or export CJB flow reports cleanly to non-Mailchimp users (e.g., agency clients, internal stakeholders, executives). No granular permissions on flow reports — read-only access to a single flow isn't possible.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want to share a beautiful, branded flow report with my client (or my CMO) without giving them full account access."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Agencies build their own client reports in Looker / Sheets. Marketers screenshot CJB and paste into decks. Time spent reproducing reports is time not spent optimizing.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Branded PDF / image export of flow reports</li>
+            <li>Shareable read-only links per flow (with expiry)</li>
+            <li>Granular permissions: view-only role for specific flows</li>
+            <li>Email-on-schedule digest (weekly flow performance)</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>Agency emails a branded weekly flow report to each client automatically. Marketer shares a CJB read-only link with their CMO; CMO sees the report without a Mailchimp account.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>No branded export</li>
+            <li>No shareable read-only links</li>
+            <li>Permissions are all-or-nothing</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Branded PDF / image export</li>
+            <li>Shareable read-only links</li>
+            <li>Per-flow view-only permissions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CROSS-CUTTING ====== -->
+  <div class="phase-divider" style="border-left-color: var(--danger);">
+    <h3>Cross-cutting — applies across all phases</h3>
+    <p>Delivery reliability + send-timing visibility. These touch every customer using any flow.</p>
+  </div>
+
+  <!-- ISSUE 15 -->
+  <div class="issue-card crit">
+    <div class="ic-hd">
+      <span class="ic-num">15</span>
+      <h3>Automations not sending / delivery failures</h3>
+      <span class="issue-pill crit">Critical</span>
+      <span class="pill">All phases</span>
+      <span class="pill">3 VOCs · $4,780 MRR · most catastrophic class</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        Automations stop sending without notice. Customers find out from subscribers asking "did you stop sending us your newsletter?" — by which time days or weeks of expected emails have been missed. The most catastrophic defect class because it's silent.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want to set up an automation and trust that it keeps sending — and if anything goes wrong, I want to know immediately, not from a customer complaint."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Customers lose revenue (abandoned cart not sending) and trust (welcome series silently broken). They build external monitoring (third-party tools, scheduled checks). Some HVCs reduce automation reliance because they can't trust delivery.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Real-time delivery health monitoring per flow</li>
+            <li>Proactive alert when a flow stops sending (email + Slack to account owner)</li>
+            <li>"Last successful send" timestamp visible on every active flow</li>
+            <li>Auto-pause of broken flows with diagnostic message (not silent failure)</li>
+            <li>Eng SLA for delivery-failure bug class</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>Customer is alerted within 15 minutes if a flow stops sending. Diagnostic shows the cause. Trust in automation reliability matches trust in standalone campaigns.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>Silent delivery failures</li>
+            <li>Customer learns from subscribers</li>
+            <li>External monitoring required</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Real-time delivery alerts</li>
+            <li>"Last sent" visible per flow</li>
+            <li>Auto-pause + diagnostic on failure</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISSUE 16 -->
+  <div class="issue-card med">
+    <div class="ic-hd">
+      <span class="ic-num">16</span>
+      <h3>Per-flow send timing &amp; granular reports</h3>
+      <span class="issue-pill med">Cross-cutting</span>
+      <span class="pill">All phases</span>
+      <span class="pill">2 VOCs · $676 MRR</span>
+    </div>
+    <div class="ic-bd">
+      <p class="ic-detail">
+        Marketers can't see precise per-flow send timing — when a subscriber actually receives each step's email — or get granular per-step reports tied to send-time-optimization windows. Combined with the per-step KPI gap (#8), this means optimizing send timing is impossible.
+      </p>
+      <div class="ic-grid">
+        <div class="ic-section jtbd">
+          <h4>Customer JTBD</h4>
+          <p>"I want to know exactly when each subscriber receives each step in my journey, and I want to optimize for the best send-time per audience segment."</p>
+        </div>
+        <div class="ic-section barrier">
+          <h4>How it blocks them</h4>
+          <p>Send-time optimization is hidden. Per-flow timing analysis requires building external dashboards. HVCs running multiple journeys can't compare timing performance across them.</p>
+        </div>
+        <div class="ic-section solution">
+          <h4>Solution</h4>
+          <ul>
+            <li>Per-step send-timing visibility (when each subscriber received each email)</li>
+            <li>Per-flow STO recommendations</li>
+            <li>Date picker / date-range UI for flow reports (currently painful)</li>
+            <li>Aggregate timing comparison across flows</li>
+          </ul>
+        </div>
+        <div class="ic-section success">
+          <h4>Success state</h4>
+          <p>Marketer sees per-step timing visualization. Adjusts STO settings based on actual data. Compares timing across journeys to find best-performing windows.</p>
+        </div>
+      </div>
+      <div class="from-to">
+        <div class="ft-state today">
+          <h5>Today (broken)</h5>
+          <ul>
+            <li>No per-step timing visibility</li>
+            <li>Painful date picker</li>
+            <li>Cross-flow timing comparison missing</li>
+          </ul>
+        </div>
+        <div class="ft-arrow">→</div>
+        <div class="ft-state after">
+          <h5>After (fixed)</h5>
+          <ul>
+            <li>Per-step timing visualization</li>
+            <li>Modern date picker</li>
+            <li>Cross-flow timing dashboard</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary callout -->
+  <div class="callout info" style="margin-top: 24px;">
+    <div class="t">Reading this section as a roadmap input</div>
+    <p>The 16 issues above are organized by the migration phase that depends on them. Phase 1 (4 issues) gates the safe default-flip on Classic-only stayers. Phase 2 (5 issues) gates the HVC concierge migration. Phase 3 (5 issues) unlocks the <span class="semibold">$271M ARR no-automation HVC conversion play</span> — the same defects that block migration also block new adoption. Cross-cutting (15+16) should be in flight from day one. <span class="semibold">Total estimated eng investment: a focused 3-quarter program for ~4-6 engineers across CJB editor, reporting pipeline, and conversion-tooling teams. Smaller than the editor migration's investment because the cohort is smaller — but the ARR uplift potential is similar ($31M migration + $27-54M GTM growth).</span></p>
+  </div>
 </section>
 
 <hr style="margin: 48px 0;" />
